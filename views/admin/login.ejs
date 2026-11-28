@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập hệ thống Admin - BizNews</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f6; /* Màu nền xám nhạt của Admin */
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+        }
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            background: #fff;
+        }
+        .card-header {
+            background: #fff;
+            border-bottom: 1px solid #edf2f7;
+            padding: 40px 30px 20px;
+            text-align: center;
+        }
+        .brand-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1e293b; /* Màu Navy của Admin */
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+        }
+        .brand-logo span {
+            color: #007bff; /* Màu xanh Primary */
+        }
+        .card-header p {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        .card-body {
+            padding: 30px 40px 45px;
+        }
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+        .input-group-text {
+            background-color: #f8fafc;
+            border-right: none;
+            color: #94a3b8;
+            border-radius: 10px 0 0 10px;
+        }
+        .form-control {
+            height: 50px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        .form-control:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.1);
+        }
+        /* Style riêng cho input có icon */
+        .has-icon .form-control {
+            border-left: none;
+            border-radius: 0 10px 10px 0;
+        }
+        .btn-login {
+            height: 50px;
+            border-radius: 10px;
+            background: #1e293b; /* Khớp màu Sidebar Admin */
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-top: 15px;
+            transition: all 0.3s;
+            color: #fff;
+        }
+        .btn-login:hover {
+            background: #334155;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(30, 41, 59, 0.2);
+        }
+        .back-to-site {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #64748b;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .back-to-site:hover {
+            color: #007bff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <div class="card">
+        <div class="card-header">
+            <a href="/" class="brand-logo"><i class="fas fa-newspaper text-primary mr-2"></i>BIZNEWS<span>PRO</span></a>
+            <p>Hệ thống quản trị nội dung</p>
+        </div>
+        <div class="card-body">
+            <form action="/admin/login" method="POST">
+                <div class="form-group">
+                    <label>Tên đăng nhập</label>
+                    <div class="input-group has-icon">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fas fa-user"></i></span>
+                        </div>
+                        <input type="text" name="username" class="form-control" placeholder="Tài Khoản.." required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Mật khẩu</label>
+                    <div class="input-group has-icon">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                        </div>
+                        <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-login">
+                    Đăng nhập ngay
+                </button>
+            </form>
+            <a href="/" class="back-to-site"><i class="fas fa-arrow-left mr-1"></i> Quay lại trang chủ tin tức</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

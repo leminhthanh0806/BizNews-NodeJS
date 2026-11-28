@@ -1,0 +1,114 @@
+<%- include('./layout/header') %>
+<%- include('./layout/menu') %>
+
+<div class="container-fluid pt-5 mb-3">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="position-relative mb-3">
+                    <img class="img-fluid w-100" src="<%= post.image_url %>" style="max-height: 400px; object-fit: cover;" onerror="this.src='/img/news-700x435-1.jpg'">
+                    <div class="bg-white border border-top-0 p-4">
+                        <div class="mb-3">
+                            <a class="badge badge-primary text-uppercase font-weight-semi-bold p-2 mr-2" 
+                               href="/category/<%= post.category_id %>"><%= post.category_name %></a>
+                            
+                            <span class="text-body"><%= new Date(post.created_at).toLocaleDateString('vi-VN') %></span>
+                            
+                            <span class="ml-3 text-body">
+                                <i class="far fa-eye mr-2"></i><strong><%= post.views || 0 %></strong> lượt xem
+                            </span>
+                        </div>
+                        
+                        <h1 class="mb-3 text-secondary text-uppercase font-weight-bold" style="font-size: 30px;">
+                            <%= post.title %>
+                        </h1>
+                        
+                        <p class="font-weight-bold text-muted">
+                            Tác giả: <span class="text-primary"><%= post.author || 'Admin' %></span>
+                        </p> 
+                        
+                        <hr>
+                        <div class="news-content" style="line-height: 1.8; font-size: 17px; color: #333;">
+                            <%- post.content %> 
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="section-title mb-0">
+                        <h4 class="m-0 text-uppercase font-weight-bold"><%= comments ? comments.length : 0 %> Bình luận</h4>
+                    </div>
+                    <div class="bg-white border border-top-0 p-4">
+                        <% if (comments && comments.length > 0) { %>
+                            <% comments.forEach(comment => { %>
+                                <div class="media mb-4 p-3" style="background: #f8f9fa; border-radius: 5px;">
+                                    <div class="media-body">
+                                        <h6>
+                                            <span class="text-primary font-weight-bold"><%= comment.email %></span> 
+                                            <small class="ml-2"><i><%= new Date(comment.created_at).toLocaleString('vi-VN') %></i></small>
+                                        </h6>
+                                        <p class="mb-0 mt-2"><%= comment.content %></p>
+                                    </div>
+                                </div>
+                            <% }) %>
+                        <% } else { %>
+                            <p class="text-center italic text-muted">Chưa có bình luận nào. Hãy là người đầu tiên!</p>
+                        <% } %>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="section-title mb-0">
+                        <h4 class="m-0 text-uppercase font-weight-bold">Để lại bình luận</h4>
+                    </div>
+                    <div class="bg-white border border-top-0 p-4">
+                        <form action="/comment" method="POST">
+                            <input type="hidden" name="news_id" value="<%= post.id %>">
+                            <div class="form-group">
+                                <label>Email của bạn *</label>
+                                <input type="email" name="email" class="form-control" placeholder="Nhập email..." required>
+                            </div>
+                            <div class="form-group">
+                                <label>Nội dung bình luận *</label>
+                                <textarea name="content" cols="30" rows="5" class="form-control" placeholder="Viết bình luận tại đây..." required></textarea>
+                            </div>
+                            <div class="form-group mb-0">
+                                <button type="submit" class="btn btn-primary font-weight-semi-bold py-2 px-4">Gửi bình luận</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="section-title mb-0">
+                    <h4 class="m-0 text-uppercase font-weight-bold">Tin cùng chuyên mục</h4>
+                </div>
+                <div class="bg-white border border-top-0 p-4 mb-3">
+                    <div class="row">
+                        <% if (relatedNews && relatedNews.length > 0) { %>
+                            <% relatedNews.forEach(news => { %>
+                                <div class="col-md-4">
+                                    <div class="mb-2">
+                                        <a href="/news/<%= news.id %>">
+                                            <img class="img-fluid w-100" src="<%= news.image_url %>" style="height: 120px; width: 100%; object-fit: cover; border-radius: 3px;" onerror="this.src='/img/news-110x110-1.jpg'">
+                                        </a>
+                                        <a class="h6 d-block mt-2 text-secondary text-uppercase font-weight-bold" href="/news/<%= news.id %>" style="font-size: 13px;">
+                                            <%= news.title %>
+                                        </a>
+                                    </div>
+                                </div>
+                            <% }) %>
+                        <% } else { %>
+                            <div class="col-12"><p class="text-muted">Không có tin liên quan nào.</p></div>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <%- include('./layout/sidebar') %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('./layout/footer') %>

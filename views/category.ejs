@@ -1,0 +1,82 @@
+<%- include('./layout/header') %>
+<%- include('./layout/menu') %>
+
+<div class="container-fluid pt-5 mb-3">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="section-title">
+                            <h4 class="m-0 text-uppercase font-weight-bold">
+                                <%= (search && search !== '') ? 'Kết quả tìm kiếm' : (currentCategory ? currentCategory.name : 'Tin tức') %> 
+                                <span class="text-primary" style="font-size: 15px; text-transform: none;">
+                                    (Tìm thấy <%= totalResults %> bài viết)
+                                </span>
+                            </h4>
+                        </div>
+                    </div>
+                    
+                    <% if (newsByCategory && newsByCategory.length > 0) { %>
+                        <% newsByCategory.forEach(news => { %>
+                            <div class="col-lg-6">
+                                <div class="position-relative mb-3">
+                                    <a href="/news/<%= news.id %>">
+                                        <img class="img-fluid w-100" src="<%= news.image_url %>" style="height: 200px; object-fit: cover;">
+                                    </a>
+                                    <div class="bg-white border border-top-0 p-4">
+                                        <div class="mb-2">
+                                            <a class="badge badge-primary text-uppercase font-weight-semi-bold p-2 mr-2" href="/category/<%= news.category_id %>">
+                                                <%= news.category_name %>
+                                            </a>
+                                            <small><%= new Date(news.created_at).toLocaleDateString('vi-VN') %></small>
+                                        </div>
+                                        <a class="h4 d-block mb-3 text-secondary text-uppercase font-weight-bold" href="/news/<%= news.id %>">
+                                            <%= news.title %>
+                                        </a>
+                                        <p class="m-0 text-truncate-3" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; line-clamp: 3; overflow: hidden; color: #666; font-size: 14px;">
+                                            <%= news.summary %>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        <% }) %>
+
+                        <div class="col-12 mt-4">
+                            <nav aria-label="Page navigation">
+                                <ul class="pagination justify-content-center">
+                                    <% if (totalPages > 1) { %>
+                                        <% for(let i = 1; i <= totalPages; i++) { %>
+                                            <li class="page-item <%= currentPage == i ? 'active' : '' %>">
+                                                <% 
+                                                   // Tạo link thông minh: Nếu đang search thì link khác, đang xem danh mục thì link khác
+                                                   let paginationLink = search ? `/search?keyword=${search}&page=${i}` : `/category/${currentCategory.id}?page=${i}`;
+                                                %>
+                                                <a class="page-link font-weight-bold" href="<%= paginationLink %>">
+                                                    <%= i %>
+                                                </a>
+                                            </li>
+                                        <% } %>
+                                    <% } %>
+                                </ul>
+                            </nav>
+                        </div>
+
+                    <% } else { %>
+                        <div class="col-12">
+                            <div class="alert alert-info">
+                                Không tìm thấy bài viết nào phù hợp với từ khóa "<%= search %>"
+                            </div>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <%- include('./layout/sidebar') %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('./layout/footer') %>

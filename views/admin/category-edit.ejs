@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sửa chủ đề | BizNews Admin</title>
+
+    <!-- Bootstrap + Icon -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        :root { --admin-blue: #007bff; --admin-bg: #f4f7f6; }
+
+        body {
+            background-color: var(--admin-bg);
+            font-family: 'Segoe UI', sans-serif;
+            padding: 20px;
+        }
+
+        .main-content {
+            background: white;
+            border-top: 4px solid var(--admin-blue);
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+
+        .header-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .page-title {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .btn-return {
+            background-color: var(--admin-blue);
+            color: white;
+        }
+
+        .btn-return:hover {
+            background-color: #0056b3;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid">
+    <div class="main-content">
+
+        <!-- HEADER -->
+        <div class="header-area">
+            <h2 class="page-title">
+                <i class="fas fa-edit mr-2"></i> Sửa chủ đề
+            </h2>
+
+            <a href="/admin/categories" class="btn btn-return btn-sm px-3">
+                <i class="fas fa-arrow-left mr-1"></i> Quay lại
+            </a>
+        </div>
+
+        <!-- FORM -->
+        <form action="/admin/categories/update/<%= category.id %>" method="POST">
+
+            <div class="form-group">
+                <label>Tên chủ đề</label>
+                <input type="text" 
+                       name="name" 
+                       value="<%= category.name %>" 
+                       class="form-control" 
+                       required>
+            </div>
+
+            <button class="btn btn-warning px-4" style="border-radius:20px;">
+                <i class="fas fa-save mr-1"></i> Cập nhật
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

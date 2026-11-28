@@ -1,0 +1,80 @@
+<%- include('./layout/header') %>
+<%- include('./layout/menu') %>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-12 px-0">
+            <div class="owl-carousel main-carousel position-relative">
+                <% if (latestNews && latestNews.length > 0) { %>
+                    <% latestNews.slice(0, 3).forEach(news => { %>
+                    <div class="position-relative overflow-hidden" style="height: 500px;">
+                        <img class="img-fluid h-100" src="<%= news.image_url %>" style="object-fit: cover;">
+                        <div class="overlay">
+                            <div class="mb-2">
+                                <a class="badge badge-primary text-uppercase font-weight-semi-bold p-2 mr-2" 
+                                   href="/category/<%= news.category_id %>"><%= news.category_name %></a>
+                                <span class="text-white"><%= new Date(news.created_at).toLocaleDateString('vi-VN') %></span>
+                            </div>
+                            <a class="h2 m-0 text-white text-uppercase font-weight-bold" href="/news/<%= news.id %>">
+                                <%= news.title %>
+                            </a>
+                        </div>
+                    </div>
+                    <% }) %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid pt-5 mb-3">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="section-title">
+                            <h4 class="m-0 text-uppercase font-weight-bold">Tin Mới Nhất</h4>
+                        </div>
+                    </div>
+                    
+                    <% if (latestNews && latestNews.length > 0) { %>
+                        <% latestNews.forEach(news => { %> 
+                        <div class="col-lg-6">
+                            <div class="position-relative mb-3">
+                                <a href="/news/<%= news.id %>">
+                                    <img class="img-fluid w-100" src="<%= news.image_url %>" style="height: 200px; object-fit: cover;">
+                                </a>
+                                <div class="bg-white border border-top-0 p-4">
+                                    <div class="mb-2">
+                                        <a class="badge badge-primary text-uppercase font-weight-semi-bold p-2 mr-2" 
+                                           href="/category/<%= news.category_id %>"><%= news.category_name %></a>
+                                        <small class="text-body"><%= new Date(news.created_at).toLocaleDateString('vi-VN') %></small>
+                                    </div>
+                                    <a class="h4 d-block mb-3 text-secondary text-uppercase font-weight-bold" href="/news/<%= news.id %>">
+                                        <%= news.title %>
+                                    </a>
+                                    
+                                    <p class="m-0 text-truncate-3" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; line-clamp: 3; overflow: hidden; color: #666; font-size: 14px;">
+                                        <%= news.summary %>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <% }) %>
+                    <% } else { %>
+                        <div class="col-12">
+                            <p class="alert alert-warning">Chưa có bài viết nào được cập nhật.</p>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <%- include('./layout/sidebar') %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('./layout/footer') %>

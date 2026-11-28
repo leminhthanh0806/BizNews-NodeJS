@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel - BizNews</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body { background-color: #f8f9fa; }
+        .sidebar { min-height: 100vh; background: #343a40; color: white; padding-top: 20px; }
+        .sidebar a { color: #d1d1d1; display: block; padding: 10px 20px; text-decoration: none; }
+        .sidebar a:hover { background: #495057; color: white; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-primary sticky-top">
+        <a class="navbar-brand" href="/admin">BizNews Admin</a>
+        <span class="navbar-text text-white"></span>
+        <div class="text-white">
+    Chào, <%= adminName %>! 
+    <a href="/admin/logout" class="btn btn-sm btn-danger ml-2">Đăng xuất</a>
+</div>
+    </nav>
+    <div class="container-fluid">
+        <div class="row">

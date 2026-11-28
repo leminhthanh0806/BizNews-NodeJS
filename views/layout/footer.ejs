@@ -1,0 +1,122 @@
+<div class="container-fluid bg-dark pt-5 px-sm-3 px-md-5 mt-5">
+    <div class="row py-4">
+        <div class="col-lg-3 col-md-6 mb-5">
+            <h5 class="mb-4 text-white text-uppercase font-weight-bold">Get In Touch</h5>
+            <p class="font-weight-medium"><i class="fa fa-map-marker-alt mr-2"></i><%= websiteInfo.address %></p>
+            <p class="font-weight-medium"><i class="fa fa-phone-alt mr-2"></i><%= websiteInfo.phone %></p>
+            <p class="font-weight-medium"><i class="fa fa-envelope mr-2"></i><%= websiteInfo.email %></p>
+            <h6 class="mt-4 mb-3 text-white text-uppercase font-weight-bold">Follow Us</h6>
+            <div class="d-flex justify-content-start">
+                <a class="btn btn-lg btn-secondary btn-lg-square mr-2" href="<%= websiteInfo.twitter %>" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a class="btn btn-lg btn-secondary btn-lg-square mr-2" href="<%= websiteInfo.facebook %>" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a class="btn btn-lg btn-secondary btn-lg-square mr-2" href="<%= websiteInfo.linkedin %>" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                <a class="btn btn-lg btn-secondary btn-lg-square mr-2" href="<%= websiteInfo.instagram %>" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a class="btn btn-lg btn-secondary btn-lg-square" href="<%= websiteInfo.youtube %>" target="_blank"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-5">
+            <h5 class="mb-4 text-white text-uppercase font-weight-bold">Popular News</h5>
+            <% if (typeof popularNews !== 'undefined' && popularNews.length > 0) { %>
+                <% popularNews.slice(0, 3).forEach(news => { %>
+                    <div class="mb-3">
+                        <div class="mb-2">
+                            <a class="badge badge-primary text-uppercase font-weight-semi-bold p-1 mr-2" href="">News</a>
+                            <a class="text-body" href=""><small><%= new Date(news.created_at).toLocaleDateString('vi-VN') %></small></a>
+                        </div>
+                        <a class="small text-body text-uppercase font-weight-medium" href="/news/<%= news.id %>"><%= news.title %></a>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <p class="text-muted">Chưa có tin xem nhiều</p>
+            <% } %>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-5">
+            <h5 class="mb-4 text-white text-uppercase font-weight-bold">Categories</h5>
+            <div class="m-n1">
+                <% if (typeof categories !== 'undefined' && categories.length > 0) { %>
+                    <% categories.forEach(cat => { %>
+                        <a href="/category/<%= cat.id %>" class="btn btn-sm btn-secondary m-1"><%= cat.name %></a>
+                    <% }) %>
+                <% } %>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-5">
+            <h5 class="mb-4 text-white text-uppercase font-weight-bold">Flickr Photos</h5>
+            <div class="row">
+                <div class="col-4 mb-3"><a href=""><img class="w-100" src="/img/news-110x110-1.jpg" alt=""></a></div>
+                <div class="col-4 mb-3"><a href=""><img class="w-100" src="/img/news-110x110-2.jpg" alt=""></a></div>
+                <div class="col-4 mb-3"><a href=""><img class="w-100" src="/img/news-110x110-3.jpg" alt=""></a></div>
+                <div class="col-4 mb-3"><a href=""><img class="w-100" src="/img/news-110x110-4.jpg" alt=""></a></div>
+                <div class="col-4 mb-3"><a href=""><img class="w-100" src="/img/news-110x110-5.jpg" alt=""></a></div>
+                <div class="col-4 mb-3"><a href=""><img class="w-100" src="/img/news-110x110-1.jpg" alt=""></a></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid py-4 px-sm-3 px-md-5" style="background: #111111;">
+    <p class="m-0 text-center">&copy; <a href="#"><%= websiteInfo.copyright %></a>. All Rights Reserved. 
+    Design by <a href="https://htmlcodex.com">HTML Codex</a></p>
+</div>
+
+<button type="button" class="btn btn-primary btn-square" 
+        style="position: fixed; bottom: 85px; right: 30px; z-index: 999; border-radius: 5px; width: 45px; height: 45px;" 
+        data-toggle="modal" data-target="#contactModal">
+    <i class="fa fa-envelope"></i>
+</button>
+
+<div class="modal fade" id="contactModal" tabindex="-1" role="dialog" aria-labelledby="contactModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header bg-primary">
+                <h5 class="modal-title text-white text-uppercase font-weight-bold" id="contactModalLabel">Gửi liên hệ cho BizNews</h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form action="/send-contact" method="POST">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="font-weight-bold">Họ và tên *</label>
+                        <input type="text" name="name" class="form-control" placeholder="Nhập tên của bạn" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <label class="font-weight-bold">Email *</label>
+                            <input type="email" name="email" class="form-control" placeholder="Email liên hệ" required>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label class="font-weight-bold">Số điện thoại</label>
+                            <input type="text" name="phone" class="form-control" placeholder="Số điện thoại">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="font-weight-bold">Tiêu đề *</label>
+                        <input type="text" name="subject" class="form-control" placeholder="Bạn muốn liên hệ về việc gì?" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="font-weight-bold">Nội dung tin nhắn *</label>
+                        <textarea name="message" class="form-control" rows="4" placeholder="Nhập nội dung chi tiết..." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary font-weight-bold" data-dismiss="modal">Hủy bỏ</button>
+                    <button type="submit" class="btn btn-primary font-weight-bold px-4">Gửi ngay</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<a href="#" class="btn btn-primary btn-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+<script src="/lib/easing/easing.min.js"></script>
+<script src="/lib/owlcarousel/owl.carousel.min.js"></script>
+<script src="/js/main.js"></script>
+
+</body>
+</html>

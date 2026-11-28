@@ -1,0 +1,55 @@
+<%- include('./layout/header') %>
+<%- include('./layout/sidebar') %>
+
+<main class="col-md-10 ml-sm-auto px-4 pt-4">
+    <div class="card shadow-sm border-0 rounded-lg">
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 font-weight-bold text-primary">Thêm bài viết mới</h5>
+        </div>
+        <div class="card-body p-4">
+            <form action="/admin/news/add" method="POST">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group">
+                            <label class="font-weight-bold">Tiêu đề bài viết</label>
+                            <input type="text" name="title" class="form-control" required placeholder="Nhập tiêu đề...">
+                        </div>
+                        <div class="form-group">
+                            <label class="font-weight-bold">Tóm tắt ngắn</label>
+                            <textarea name="summary" class="form-control" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="font-weight-bold">Nội dung chi tiết</label>
+                            <textarea name="content" class="form-control" rows="10"></textarea>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="font-weight-bold">Chuyên mục</label>
+                            <select name="category_id" class="form-control">
+                                <% categories.forEach(cat => { %>
+                                    <option value="<%= cat.id %>"><%= cat.name %></option>
+                                <% }) %>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="font-weight-bold">Link hình ảnh (URL)</label>
+                            <input type="text" name="image_url" class="form-control" placeholder="https://...">
+                        </div>
+                        <div class="form-group">
+                            <label class="font-weight-bold">Tác giả</label>
+                            <input type="text" name="author" class="form-control" value="<%= adminName %>">
+                        </div>
+                        <hr>
+                        <button type="submit" class="btn btn-primary btn-block py-2 shadow-sm">
+                            <i class="fas fa-save mr-1"></i> Xuất bản bài viết
+                        </button>
+                        <a href="/admin/posts" class="btn btn-light btn-block">Huỷ bỏ</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<%- include('./layout/footer') %>

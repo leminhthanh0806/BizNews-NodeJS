@@ -1,0 +1,120 @@
+<%- include('./layout/header') %>
+<%- include('./layout/sidebar') %>
+
+<main class="col-md-10 ml-sm-auto px-4 pt-4">
+    <div class="d-flex justify-content-between align-items-center pb-2 mb-4 border-bottom">
+        <h1 class="h2" style="font-weight: 700; color: #1e293b;">Quản lý bài viết</h1>
+        <a href="/admin/news/add" class="btn btn-primary shadow-sm px-4">
+            <i class="fas fa-plus mr-1"></i> Thêm bài viết mới
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body bg-light rounded">
+            <form action="/admin/posts" method="GET" class="form-inline">
+                <div class="input-group" style="width: 400px;">
+                    <input type="text" name="search" class="form-control" 
+                           placeholder="Tìm tiêu đề hoặc tác giả..." value="<%= search %>">
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-dark px-4">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <% if(search) { %>
+                    <a href="/admin/posts" class="btn btn-link text-muted ml-2">Xoá lọc</a>
+                <% } %>
+            </form>
+        </div>
+    </div>
+
+    <div class="table-responsive bg-white shadow-sm rounded border">
+        <table class="table table-hover mb-0">
+            <thead class="bg-light">
+                <tr>
+                    <th class="border-0 px-4">Hình ảnh</th>
+                    <th class="border-0" style="width: 30%;">Tiêu đề</th>
+                    <th class="border-0">Tác giả</th>
+                    <th class="border-0">Ngày đăng</th>
+                    <th class="border-0">Chuyên mục</th>
+                    <th class="border-0">Trạng thái</th>
+                    <th class="border-0 text-center">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if(newsList && newsList.length > 0) { %>
+                    <% newsList.forEach(item => { %>
+                    <tr>
+                        <td class="align-middle px-4">
+                            <img src="<%= item.image_url %>" class="rounded shadow-sm" 
+                                 style="width: 80px; height: 50px; object-fit: cover;"
+                                 onerror="this.src='/img/news-700x435-1.jpg'"> 
+                        </td>
+                        <td class="align-middle">
+                            <div class="font-weight-bold text-dark"><%= item.title %></div>
+                        </td>
+                        <td class="align-middle text-muted">
+                            <i class="fas fa-user-edit mr-1 small"></i><%= item.author || 'Admin' %>
+                        </td>
+                        <td class="align-middle small">
+                            <%= new Date(item.created_at).toLocaleDateString('vi-VN') %>
+                        </td>
+                        <td class="align-middle">
+                            <span class="badge badge-info px-2 py-1" style="font-weight: 500;">
+                                <%= item.category_name || 'Chưa phân loại' %>
+                            </span>
+                        </td>
+                        <td class="align-middle">
+                            <% if(item.status == 1) { %>
+                                <span class="badge badge-success px-2 py-1">Đã đăng</span>
+                            <% } else { %>
+                                <span class="badge badge-warning px-2 py-1 text-white">Bản nháp</span>
+                            <% } %>
+                        </td>
+                        <td class="align-middle text-center">
+                            <div class="btn-group">
+                                <a href="/admin/news/edit/<%= item.id %>" class="btn btn-sm btn-outline-primary" title="Sửa bài">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="/admin/news/delete/<%= item.id %>" class="btn btn-sm btn-outline-danger" 
+                                   onclick="return confirm('Mày có chắc muốn xoá bài viết này không?')" title="Xoá bài">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="7" class="text-center py-5 text-muted">
+                            <i class="fas fa-folder-open fa-3x mb-3 d-block"></i>
+                            Không tìm thấy bài viết nào phù hợp.
+                        </td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+
+    <% if (totalPages > 1) { %>
+    <nav class="mt-4 pb-5">
+        <ul class="pagination justify-content-center">
+            <li class="page-item <%= currentPage == 1 ? 'disabled' : '' %>">
+                <a class="page-link" href="/admin/posts?page=<%= currentPage - 1 %>&search=<%= search %>">Trước</a>
+            </li>
+            
+            <% for(let i=1; i<=totalPages; i++) { %>
+                <li class="page-item <%= currentPage == i ? 'active' : '' %>">
+                    <a class="page-link" href="/admin/posts?page=<%= i %>&search=<%= search %>"><%= i %></a>
+                </li>
+            <% } %>
+
+            <li class="page-item <%= currentPage == totalPages ? 'disabled' : '' %>">
+                <a class="page-link" href="/admin/posts?page=<%= currentPage + 1 %>&search=<%= search %>">Sau</a>
+            </li>
+        </ul>
+    </nav>
+    <% } %>
+</main>
+
+<%- include('./layout/footer') %>

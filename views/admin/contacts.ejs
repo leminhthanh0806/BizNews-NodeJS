@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý liên hệ | BizNews Admin</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /* Lấy tông màu từ thanh Header Admin của mày */
+        :root { --admin-blue: #007bff; --admin-bg: #f4f7f6; }
+        
+        body { background-color: var(--admin-bg); font-family: 'Segoe UI', sans-serif; padding: 20px; }
+        
+        .main-content {
+            background: white;
+            border-top: 4px solid var(--admin-blue); /* Thanh màu trên cùng giống Dashboard */
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-top: 10px;
+        }
+
+        .header-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .page-title { color: #333; font-weight: 600; font-size: 22px; margin: 0; }
+        
+        /* Table Style khớp màu Admin */
+        .table thead { background-color: var(--admin-blue); color: white; }
+        .table-striped tbody tr:nth-of-type(odd) { background-color: rgba(0, 123, 255, 0.05); }
+        
+        .btn-return {
+            background-color: var(--admin-blue);
+            color: white;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .btn-return:hover { background-color: #0056b3; color: white; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        
+        .contact-detail { font-size: 13px; line-height: 1.6; }
+        .badge-info-custom { background: #e7f1ff; color: #007bff; border: 1px solid #cfe2ff; }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid">
+        <div class="main-content">
+            <div class="header-area">
+                <h2 class="page-title"><i class="fas fa-envelope-open-text mr-2"></i> Quản lý liên hệ</h2>
+                <a href="/admin" class="btn btn-return btn-sm px-3">
+                    <i class="fas fa-th-large mr-1"></i> Về trang admin
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover table-striped">
+                    <thead>
+                        <tr>
+                            <th>Khách hàng</th>
+                            <th>Thông tin liên hệ</th>
+                            <th>Tiêu đề</th>
+                            <th>Nội dung</th>
+                            <th class="text-center">Ngày gửi</th>
+                            <th class="text-center">Trạng thái</th>
+                            <th class="text-center">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    <% if (contacts && contacts.length > 0) { %>
+
+                        <% contacts.forEach(c => { %>
+                            <tr>
+                                <td><%= c.name %></td>
+                                <td><%= c.email %></td>
+                                <td><%= c.subject %></td>
+                                <td><%= c.message %></td>
+
+                                <td>
+                                    <%= new Date(c.created_at).toLocaleDateString('vi-VN') %>
+                                </td>
+                                <td class="text-center">
+                                    <% if (c.status == 0) { %>
+                                        <span class="text-danger">Chưa duyệt</span>
+                                    <% } else { %>
+                                        <span class="text-success">Đã duyệt</span>
+                                    <% } %>
+                                </td>
+
+                                <td class="text-center">
+
+                                    <% if (c.status == 0) { %>
+                                        <a href="/admin/contacts/approve/<%= c.id %>" 
+                                        class="btn btn-success btn-sm px-3 mb-1"
+                                        style="border-radius: 20px;">
+                                            <i class="fas fa-check mr-1"></i> Duyệt
+                                        </a>
+                                    <% } %>
+
+                                    <br>
+
+                                    <a href="/admin/contacts/delete/<%= c.id %>" 
+                                    class="btn btn-outline-danger btn-sm px-3"
+                                    style="border-radius: 20px;"
+                                    onclick="return confirm('Bạn chắc chắn muốn xóa?')">
+                                        <i class="fas fa-trash-alt mr-1"></i> Xóa
+                                    </a>
+                                </td>
+                            </tr>
+                        <% }) %>
+
+                    <% } else { %>
+                        <tr>
+                            <td colspan="7">Không có dữ liệu</td>
+                        </tr>
+                    <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

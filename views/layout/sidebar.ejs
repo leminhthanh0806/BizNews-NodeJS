@@ -1,0 +1,71 @@
+<div class="mb-3">
+    <div class="section-title mb-0">
+        <h4 class="m-0 text-uppercase font-weight-bold">Follow Us</h4>
+    </div>
+    <div class="bg-white border border-top-0 p-3">
+        <a href="<%= websiteInfo.facebook %>" class="d-block w-100 text-white text-decoration-none mb-3" style="background: #39569E;" target="_blank">
+            <i class="fab fa-facebook-f text-center py-4 mr-3" style="width: 65px; background: rgba(0, 0, 0, .2);"></i>
+            <span class="font-weight-medium">12,345 Fans</span>
+        </a>
+        <a href="<%= websiteInfo.twitter %>" class="d-block w-100 text-white text-decoration-none mb-3" style="background: #52AAF4;" target="_blank">
+            <i class="fab fa-twitter text-center py-4 mr-3" style="width: 65px; background: rgba(0, 0, 0, .2);"></i>
+            <span class="font-weight-medium">12,345 Followers</span>
+        </a>
+        <a href="<%= websiteInfo.linkedin %>" class="d-block w-100 text-white text-decoration-none mb-3" style="background: #0185AE;" target="_blank">
+            <i class="fab fa-linkedin-in text-center py-4 mr-3" style="width: 65px; background: rgba(0, 0, 0, .2);"></i>
+            <span class="font-weight-medium">12,345 Connects</span>
+        </a>
+        <a href="<%= websiteInfo.instagram %>" class="d-block w-100 text-white text-decoration-none mb-3" style="background: #C8359D;" target="_blank">
+            <i class="fab fa-instagram text-center py-4 mr-3" style="width: 65px; background: rgba(0, 0, 0, .2);"></i>
+            <span class="font-weight-medium">12,345 Followers</span>
+        </a>
+        <a href="<%= websiteInfo.youtube %>" class="d-block w-100 text-white text-decoration-none mb-3" style="background: #DC472E;" target="_blank">
+            <i class="fab fa-youtube text-center py-4 mr-3" style="width: 65px; background: rgba(0, 0, 0, .2);"></i>
+            <span class="font-weight-medium">12,345 Subscribers</span>
+        </a>
+    </div>
+</div>
+
+<div class="mb-3">
+    <div class="section-title mb-0">
+        <h4 class="m-0 text-uppercase font-weight-bold">Newsletter</h4>
+    </div>
+    <div class="bg-white text-center border border-top-0 p-4">
+        <p>Đăng ký nhận tin mới nhất từ BizNews để không bỏ lỡ các siêu phẩm!</p>
+        <form action="/subscribe" method="POST">
+            <div class="input-group" style="width: 100%;">
+                <input type="email" name="email" class="form-control form-control-lg" placeholder="Hãy nhập email tại đây" required>
+                <div class="input-group-append">
+                    <button class="btn btn-primary font-weight-bold px-3" type="submit">Đăng ký</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="mb-3">
+    <div class="section-title mb-0">
+        <h4 class="m-0 text-uppercase font-weight-bold">Tin Xem Nhiều</h4>
+    </div>
+    <div class="bg-white border border-top-0 p-3">
+        <% if (typeof popularNews !== 'undefined' && popularNews.length > 0) { %>
+            <% popularNews.forEach(news => { %>
+                <div class="d-flex align-items-center bg-white mb-3" style="height: 130px;">
+                    <img class="img-fluid" src="<%= news.image_url %>" style="width: 110px; height: 130px; object-fit: cover;" alt="">
+                    <div class="w-100 h-100 px-3 d-flex flex-column justify-content-center border border-left-0">
+                        <div class="mb-1">
+                            <a class="badge badge-primary text-uppercase font-weight-semi-bold p-1 mr-2" style="font-size: 10px;" href="">News</a>
+                            <small><%= new Date(news.created_at).toLocaleDateString('vi-VN') %></small>
+                        </div>
+                        <a class="h6 m-0 text-secondary text-uppercase font-weight-bold" href="/news/<%= news.id %>" style="font-size: 13px;">
+                            <%= news.title.length > 45 ? news.title.substring(0, 45) + '...' : news.title %>
+                        </a>
+                        <p class="m-0 mt-1 text-truncate" style="font-size: 11px; color: #666;">
+                            <%= news.summary %>
+                        </p>
+                    </div>
+                </div>
+            <% }) %>
+        <% } %>
+    </div>
+</div>
